@@ -1,8 +1,32 @@
+import type { FC } from "react";
+import CustomIcon from "./CustomIcon";
 
-const CustomButton = () => {
+type Props = {
+  children: React.ReactNode;
+  variant: "icon" | "text" | "IconWithText";
+  handleClick: () => void;
+};
+const CustomButton: FC<Props> = (props) => {
+  const { children, variant, handleClick } = props;
+  console.log(variant);
+
   return (
-    <div>CustomButton</div>
-  )
-}
+    <button
+      className={`commonBtn ${variant === "icon" ? "iconBtn" : "textBtn"}`}
+      onClick={handleClick}
+    >
+      {variant === "icon" && <CustomIcon iconName="eye" />}
+      {variant === "IconWithText" && (
+        <>
+          <div>
+            <CustomIcon iconName="eye" />
+          </div>
+          <div>{children}</div>
+        </>
+      )}
+      {variant === "text" && <div>{children}</div>}
+    </button>
+  );
+};
 
-export default CustomButton
+export default CustomButton;

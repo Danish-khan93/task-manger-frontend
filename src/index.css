@@ -1,1 +1,38 @@
 @import "tailwindcss";
+
+h1 {
+  @apply text-3xl font-bold;
+}
+h2 {
+  @apply text-2xl font-bold;
+}
+h3 {
+  @apply text-2xl font-bold;
+}
+
+h4 {
+  @apply text-xl font-bold;
+}
+h5 {
+  @apply text-xl font-bold;
+}
+h6 {
+  @apply text-lg font-bold;
+}
+p {
+  @apply text-base;
+}
+span {
+  @apply text-sm;
+}
+
+.commonBtn {
+  @apply flex items-center justify-center gap-2 rounded-sm px-2 py-1 cursor-pointer bg-[#6161FF] text-white capitalize font-semibold;
+}
+.textBtn {
+  @apply min-w-32;
+}
+
+.iconBtn {
+  @apply w-10 h-10 rounded-full shadow-md bg-transparent text-[#6A737D];
+}
