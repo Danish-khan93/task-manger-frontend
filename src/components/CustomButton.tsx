@@ -3,15 +3,23 @@ import CustomIcon from "./CustomIcon";
 import type { iconsMap } from "../constants/icon";
 
 type Props = {
-  handleClick: () => void;
+  handleClick?: () => void;
   type?: "button" | "submit" | "reset";
   iconName: keyof typeof iconsMap;
   title?: React.ReactNode;
   variant: "icon" | "text" | "IconWithText";
+  iconPosition?: "left" | "right";
 };
 
 const CustomButton: FC<Props> = (props) => {
-  const { title, variant, handleClick, iconName, type = "button" } = props;
+  const {
+    title,
+    variant,
+    handleClick,
+    iconName,
+    type = "button",
+    iconPosition = "left",
+  } = props;
 
   return (
     <button
@@ -22,10 +30,18 @@ const CustomButton: FC<Props> = (props) => {
       {variant === "icon" && <CustomIcon iconName={iconName} />}
       {variant === "IconWithText" && (
         <>
-          <div>
-            <CustomIcon iconName={iconName} />
-          </div>
+          {iconPosition === "left" && (
+            <div>
+              <CustomIcon iconName={iconName} />
+            </div>
+          )}
+
           <div>{title}</div>
+          {iconPosition === "right" && (
+            <div>
+              <CustomIcon iconName={iconName} />
+            </div>
+          )}
         </>
       )}
       {variant === "text" && <div>{title}</div>}

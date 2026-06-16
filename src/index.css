@@ -27,7 +27,7 @@ span {
 }
 
 .commonBtn {
-  @apply flex items-center justify-center gap-2 rounded-sm px-2 py-1 cursor-pointer bg-[#6161FF] text-white capitalize font-semibold;
+  @apply flex items-center justify-center gap-2 rounded-sm px-2 py-1 cursor-pointer bg-[#4B41E1] text-white capitalize font-semibold;
 }
 .textBtn {
   @apply min-w-32;
@@ -35,4 +35,20 @@ span {
 
 .iconBtn {
   @apply w-10 h-10 rounded-full shadow-md bg-transparent text-[#6A737D];
+}
+
+.label {
+  @apply text-sm font-medium text-[#45474C];
+}
+
+.input-box {
+  @apply flex items-center w-full rounded-md border border-[#C5C6CD] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#C5C6CD] focus:border-transparent;
+}
+
+.input {
+  @apply focus:outline-none border-none w-full focus:border-transparent px-3 py-2;
+}
+
+.input-focus {
+  @apply focus:ring-4 focus:ring-[#ff0808];
 }
